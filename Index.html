@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Una pregunta importante</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: black;
+  color: white;
+  overflow: hidden;
+}
+
+/* Pantalla inicial */
+#pregunta {
+  position: absolute;
+  top: 40%;
+  width: 100%;
+  text-align: center;
+}
+
+h1 {
+  font-size: 28px;
+  text-shadow: 0 0 10px #ff66cc;
+}
+
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#si {
+  background: #00ffd5;
+  box-shadow: 0 0 15px #00ffd5;
+}
+
+#si:hover {
+  transform: scale(1.1);
+}
+
+#no {
+  background: #ff4d6d;
+  box-shadow: 0 0 15px #ff4d6d;
+}
+
+/* Galaxia */
+#galaxia {
+  display: none;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, #1a1a2e, black);
+  overflow: hidden;
+}
+
+/* Fondo animado tipo estrellas */
+.estrellas {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: girar 60s linear infinite;
+  opacity: 0.3;
+}
+
+@keyframes girar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Texto neón */
+.neon {
+  position: absolute;
+  width: 100%;
+  top: 40%;
+  text-align: center;
+  font-size: 32px;
+  color: #fff;
+  text-shadow:
+    0 0 5px #00f7ff,
+    0 0 10px #00f7ff,
+    0 0 20px #00f7ff,
+    0 0 40px #00f7ff;
+  animation: latido 1.5s infinite;
+}
+
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* Emojis */
+.emoji {
+  position: absolute;
+  font-size: 24px;
+  animation: flotar linear infinite;
+}
+
+@keyframes flotar {
+  from { transform: translateY(110vh) scale(0.8); opacity: 0; }
+  50% { opacity: 1; }
+  to { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="pregunta">
+  <h1>¿Quieres ser mi novio? 💖</h1>
+  <button id="si">Sí 😍</button>
+  <button id="no">No 😢</button>
+</div>
+
+<div id="galaxia">
+  <div class="estrellas"></div>
+  <div class="neon">Sabía que dirías que sí 💕</div>
+</div>
+
+<script>
+const btnSi = document.getElementById("si");
+const btnNo = document.getElementById("no");
+
+btnSi.addEventListener("click", () => {
+  document.getElementById("pregunta").style.display = "none";
+  document.getElementById("galaxia").style.display = "block";
+
+  const emojis = ["💖","✨","🌙","💫","💕"];
+
+  for (let i = 0; i < 50; i++) {
+    let e = document.createElement("div");
+    e.className = "emoji";
+    e.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+    e.style.left = Math.random() * 100 + "vw";
+    e.style.animationDuration = (4 + Math.random() * 6) + "s";
+    e.style.fontSize = (20 + Math.random() * 20) + "px";
+
+    document.getElementById("galaxia").appendChild(e);
+  }
+});
+
+// Botón NO escapa
+btnNo.addEventListener("touchstart", mover);
+btnNo.addEventListener("mouseover", mover);
+
+function mover() {
+  btnNo.style.position = "absolute";
+  btnNo.style.left = Math.random() * 80 + "vw";
+  btnNo.style.top = Math.random() * 80 + "vh";
+}
+</script>
+
+</body>
+  </html>
